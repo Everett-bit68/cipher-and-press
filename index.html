@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher and Press</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="desk">
+        <header class="stage-header">
+            <h1>Cipher and Press</h1>
+            <span id="stageLabel">STAGE 1 | DISPATCH #01</span>
+            <p id="briefing"></p>
+        </header>
+        <div class="box">
+            <label>Ciphertext</label>
+            <p id="ciphertext"></p>
+        </div>
+        <div class="box">
+            <label>Decoded</label>
+            <p id="decodedText"></p>
+        </div>
+        <div class="controls">
+            <label for="shiftSlider">Shift: <span id="shiftVal">0</span></label>
+            <input type="range" id="shiftSlider" min="0" max="25" value="0">
+            <button id="submitBtn">Submit</button>
+        </div>
+        <p id="status"></p>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
