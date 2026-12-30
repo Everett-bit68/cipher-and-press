@@ -17,7 +17,10 @@ const submitBtn = document.getElementById("submitBtn");
 const statusEl = document.getElementById("status");
 const deskEl = document.querySelector(".desk");
 const stampOverlayEl = document.getElementById("stampOverlay");
+const MAX_STRIKES = 3;
+const strikesDisplayEl = document.getElementById("strikesDisplay");
 let stampTimer = null;
+let strikes = 0;
 function caesar(text,shift){
     const s = ((shift % 26) + 26) % 26;
     return text.replace(/[A-Z]/g, (ch)=>
@@ -29,7 +32,10 @@ let encoded = "";
 function loadStage(stage){
     currentStage = stage;
     encoded = caesar(stage.plaintext, stage.shift);
+    strikes = 0;
     shiftSlider.value = 0;
+    submitBtn.disabled = false;
+    strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
     stageLabelEl.textContent = `STAGE ${stage.id} · ${stage.code}`;
     statusEl.textContent = "";
     briefingEl.textContent = stage.briefing;
@@ -62,9 +68,18 @@ submitBtn.addEventListener("click",()=>{
     if (attempt === currentStage.plaintext){
         statusEl.textContent = "Approved";
         showStamp("APPROVED", false);
+        submitBtn.disabled = true;
     } else {
-        statusEl.textContent = "Try again";
+        strikes += 1;
+        strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
         showStamp("REJECTED", true);
+        if (strikes >= MAX_STRIKES){
+            statusEl.textContent = "Too many strikes. Dispatch reset";
+            submitBtn.disabled = true;
+            setTimeout(()=> loadStage(currentStage),700);
+        } else {
+            statusEl.textContent = "Try again";
+        }
     }
 });
 loadStage(STAGES[0]);

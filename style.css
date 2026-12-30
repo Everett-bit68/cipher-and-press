@@ -90,3 +90,12 @@ button:hover{
 .desk.shake{
     animation: deskShake 0.3s ease;
 }
+.header-meta{
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+#strikesDisplay{
+    font-size: 0.8rem; color: var(--crimson); letter-spacing: 0.1em; font-weight: bold;
+}
+button:disabled{
+    opacity: 0.45; cursor: not-allowed;
+}
