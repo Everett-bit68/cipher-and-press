@@ -68,3 +68,25 @@ button:hover{
 #status{
     min-height: 1.2em; margin: 0; font-size: 0.9rem; color: var(--brass);
 }
+.stamp-overlay{
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-12deg) scale(1.6);
+    font-size: 2rem; font-weight: 900;letter-spacing: 0.15em; padding: 10px 22px; border: 5px solid var(--jade);
+    color: var(--jade); background: rgba(24,27,30,0.85); border-radius: 6px; opacity: 0; pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease; z-index: 10;
+}
+.stamp-overlay.visible{
+    opacity: 0.95; transform: translate(-50%,-50%) rotate(-12deg) scale(1);
+}
+.stamp-overlay.rejected{
+    border-color: var(--crimson); color: var(--crimson);
+}
+@keyframes deskShake {
+    0%, 100% {transform: translateX(0);}
+    20% {transform: translateX(-8px);}
+    40%{transform: translateX(8px);}
+    60% {transform: translateX(-5px);}
+    80% {transform: translateX(5px);}
+}
+.desk.shake{
+    animation: deskShake 0.3s ease;
+}

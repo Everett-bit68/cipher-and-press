@@ -15,6 +15,9 @@ const shiftSlider = document.getElementById("shiftSlider");
 const shiftValEl = document.getElementById("shiftVal");
 const submitBtn = document.getElementById("submitBtn");
 const statusEl = document.getElementById("status");
+const deskEl = document.querySelector(".desk");
+const stampOverlayEl = document.getElementById("stampOverlay");
+let stampTimer = null;
 function caesar(text,shift){
     const s = ((shift % 26) + 26) % 26;
     return text.replace(/[A-Z]/g, (ch)=>
@@ -31,6 +34,7 @@ function loadStage(stage){
     statusEl.textContent = "";
     briefingEl.textContent = stage.briefing;
     cipherTextEl.textContent = encoded;
+    stampOverlayEl.classList.remove("visible", "rejected");
     render();
 }
 function render(){
@@ -38,9 +42,29 @@ function render(){
     shiftValEl.textContent = shift;
     decodedTextEl.textContent = caesar(encoded,-shift);
 }
+function showStamp(text, isRejected = false){
+    clearTimeout(stampTimer);
+    stampOverlayEl.textContent = text;
+    stampOverlayEl.classList.toggle("rejected", isRejected);
+    stampOverlayEl.classList.add("visible");
+    if (isRejected){
+        deskEl.classList.remove("shake");
+        void deskEl.offsetWidth;
+        deskEl.classList.add("shake");
+        stampTimer = setTimeout(()=>{
+            stampOverlayEl.classList.remove("visible");
+        },550);
+    }
+}
 shiftSlider.addEventListener("input",render);
 submitBtn.addEventListener("click",()=>{
     const attempt = caesar(encoded, -Number(shiftSlider.value));
-    statusEl.textContent = attempt === currentStage.plaintext ? "Approved" : "Try again";
+    if (attempt === currentStage.plaintext){
+        statusEl.textContent = "Approved";
+        showStamp("APPROVED", false);
+    } else {
+        statusEl.textContent = "Try again";
+        showStamp("REJECTED", true);
+    }
 });
 loadStage(STAGES[0]);
