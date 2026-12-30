@@ -27,7 +27,8 @@ function loadStage(stage){
     currentStage = stage;
     encoded = caesar(stage.plaintext, stage.shift);
     shiftSlider.value = 0;
-    statusEl.textContent = `STAGE ${stage.id} · ${stage.code}`;
+    stageLabelEl.textContent = `STAGE ${stage.id} · ${stage.code}`;
+    statusEl.textContent = "";
     briefingEl.textContent = stage.briefing;
     cipherTextEl.textContent = encoded;
     render();
