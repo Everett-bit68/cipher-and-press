@@ -119,7 +119,7 @@ hintBtn.addEventListener("click", ()=>{
     const radius = hintsUsed === 1?5: hintsUsed === 2?2:1;
     const minShift = Math.max(0, currentStage.shift - radius);
     const maxShift = Math.min(25, currentStage.shift + radius);
-    statusEl.textContent = `Hint: Shift is between ${minShift} and ${maxShift}`;
+    statusEl.textContent = `Hint: Shift is between ${minShift} and ${maxShift} (inclusive)`;
     if (ink <=0){
         hintBtn.disabled = true;
     }
