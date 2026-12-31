@@ -99,3 +99,7 @@ button:hover:not(:disabled){
 button:disabled{
     opacity: 0.45; cursor: not-allowed;
 }
+.stepper-btn{
+    padding: 6px 10px; background: var(--bg-card); color: var(--brass); border: 1px solid var(--brass-dim);
+    border-radius: 4px; font-size: 0.85rem;
+}

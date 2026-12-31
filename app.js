@@ -19,6 +19,8 @@ const deskEl = document.querySelector(".desk");
 const stampOverlayEl = document.getElementById("stampOverlay");
 const MAX_STRIKES = 3;
 const strikesDisplayEl = document.getElementById("strikesDisplay");
+const stepDownBtn = document.getElementById("stepDownBtn");
+const stepUpBtn = document.getElementById("stepUpBtn");
 let stampTimer = null;
 let strikes = 0;
 function caesar(text,shift){
@@ -63,6 +65,14 @@ function showStamp(text, isRejected = false){
         },550);
     }
 }
+function stepShift(delta){
+    const current = Number(shiftSlider.value);
+    const next = (current + delta + 26) % 26;
+    shiftSlider.value = next;
+    render();
+}
+stepDownBtn.addEventListener("click", ()=> stepShift(-1));
+stepUpBtn.addEventListener("click",()=> stepShift(1));
 shiftSlider.addEventListener("input",render);
 submitBtn.addEventListener("click",()=>{
     const attempt = caesar(encoded, -Number(shiftSlider.value));
