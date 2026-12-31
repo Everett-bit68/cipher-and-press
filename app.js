@@ -31,7 +31,9 @@ function caesar(text,shift){
 }
 let currentStage = STAGES[0];
 let encoded = "";
+let resetTimer = null;
 function loadStage(stage){
+    clearTimeout(resetTimer);
     currentStage = stage;
     encoded = caesar(stage.plaintext, stage.shift);
     strikes = 0;
@@ -71,6 +73,12 @@ function stepShift(delta){
     shiftSlider.value = next;
     render();
 }
+function setControlsDisabled(disabled){
+    shiftSlider.disabled = disabled;
+    stepDownBtn.disabled = disabled;
+    stepUpBtn.disabled = disabled;
+    submitBtn.disabled = disabled;
+}
 stepDownBtn.addEventListener("click", ()=> stepShift(-1));
 stepUpBtn.addEventListener("click",()=> stepShift(1));
 shiftSlider.addEventListener("input",render);
@@ -87,9 +95,8 @@ submitBtn.addEventListener("click",()=>{
         showStamp("REJECTED", true);
         if (strikes >= MAX_STRIKES){
             statusEl.textContent = "Too many strikes. Dispatch reset";
-            submitBtn.disabled = true;
-            shiftSlider.disabled = true;
-            setTimeout(()=> loadStage(currentStage),700);
+            setControlsDisabled(true);
+            resetTimer = setTimeout(()=> loadStage(currentStage), 700);
         } else {
             statusEl.textContent = "Try again";
         }
