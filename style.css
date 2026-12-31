@@ -106,3 +106,12 @@ button:disabled{
 input[type="range"]:disabled{
     opacity: 0.45; cursor: not-allowed;
 }
+#inkDisplay{
+    font-size: 0.8rem; color: var(--brass); letter-spacing: 0.1em; font-weight: bold;
+}
+.actions{
+    display: flex; justify-content: flex-end; gap: 10px;
+}
+.hint-btn{
+    background: var(--bg-card); color: var(--brass); border: 1px solid var(--brass-dim);
+}

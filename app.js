@@ -21,8 +21,13 @@ const MAX_STRIKES = 3;
 const strikesDisplayEl = document.getElementById("strikesDisplay");
 const stepDownBtn = document.getElementById("stepDownBtn");
 const stepUpBtn = document.getElementById("stepUpBtn");
+const MAX_INK = 3;
+const inkDisplayEl = document.getElementById("inkDisplay");
+const hintBtn = document.getElementById("hintBtn");
 let stampTimer = null;
 let strikes = 0;
+let ink = MAX_INK;
+let hintsUsed = 0;
 function caesar(text,shift){
     const s = ((shift % 26) + 26) % 26;
     return text.replace(/[A-Z]/g, (ch)=>
@@ -38,6 +43,9 @@ function loadStage(stage){
     encoded = caesar(stage.plaintext, stage.shift);
     strikes = 0;
     shiftSlider.value = 0;
+    ink = MAX_INK;
+    hintsUsed = 0;
+    inkDisplayEl.textContent = `Ink: ${ink}`;
     setControlsDisabled(false);
     shiftSlider.disabled = false;
     submitBtn.disabled = false;
@@ -79,6 +87,7 @@ function setControlsDisabled(disabled){
     stepDownBtn.disabled = disabled;
     stepUpBtn.disabled = disabled;
     submitBtn.disabled = disabled;
+    hintBtn.disabled = disabled || ink <= 0;
 }
 stepDownBtn.addEventListener("click", ()=> stepShift(-1));
 stepUpBtn.addEventListener("click",()=> stepShift(1));
@@ -100,6 +109,19 @@ submitBtn.addEventListener("click",()=>{
         } else {
             statusEl.textContent = "Try again";
         }
+    }
+});
+hintBtn.addEventListener("click", ()=>{
+    if (submitBtn.disabled || ink <=0) return;
+    ink -=1;
+    hintsUsed +=1;
+    inkDisplayEl.textContent = `Ink: ${ink}`;
+    const radius = hintsUsed === 1?5: hintsUsed === 2?2:1;
+    const minShift = Math.max(0, currentStage.shift - radius);
+    const maxShift = Math.min(25, currentStage.shift + radius);
+    statusEl.textContent = `Hint: Shift is between ${minShift} and ${maxShift}`;
+    if (ink <=0){
+        hintBtn.disabled = true;
     }
 });
 document.addEventListener("keydown", (e)=>{
