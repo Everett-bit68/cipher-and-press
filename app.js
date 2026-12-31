@@ -34,6 +34,7 @@ function loadStage(stage){
     encoded = caesar(stage.plaintext, stage.shift);
     strikes = 0;
     shiftSlider.value = 0;
+    shiftSlider.disabled = false;
     submitBtn.disabled = false;
     strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
     stageLabelEl.textContent = `STAGE ${stage.id} · ${stage.code}`;
@@ -69,6 +70,7 @@ submitBtn.addEventListener("click",()=>{
         statusEl.textContent = "Approved";
         showStamp("APPROVED", false);
         submitBtn.disabled = true;
+        shiftSlider.disabled = true;
     } else {
         strikes += 1;
         strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
@@ -76,6 +78,7 @@ submitBtn.addEventListener("click",()=>{
         if (strikes >= MAX_STRIKES){
             statusEl.textContent = "Too many strikes. Dispatch reset";
             submitBtn.disabled = true;
+            shiftSlider.disabled = true;
             setTimeout(()=> loadStage(currentStage),700);
         } else {
             statusEl.textContent = "Try again";

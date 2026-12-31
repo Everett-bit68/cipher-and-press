@@ -62,7 +62,7 @@ button{
     padding: 8px 16px; cursor: pointer; background: var(--crimson); color: var(--bg-paper); border: 1px solid #d45252;
     border-radius: 4px; font-family: inherit; font-weight: bold; letter-spacing: 0.05em;
 }
-button:hover{
+button:hover:not(:disabled){
     filter: brightness(1.1);
 }
 #status{
