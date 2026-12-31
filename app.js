@@ -102,4 +102,17 @@ submitBtn.addEventListener("click",()=>{
         }
     }
 });
+document.addEventListener("keydown", (e)=>{
+    if (submitBtn.disabled) return;
+    if (e.key === "ArrowLeft"){
+        e.preventDefault();
+        stepShift(-1);
+    } else if (e.key === "ArrowRight"){
+        e.preventDefault();
+        stepShift(1);
+    } else if (e.key === "Enter"){
+        e.preventDefault();
+        submitBtn.click();
+    }
+});
 loadStage(STAGES[0]);
