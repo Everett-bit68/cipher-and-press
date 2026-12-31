@@ -38,6 +38,7 @@ function loadStage(stage){
     encoded = caesar(stage.plaintext, stage.shift);
     strikes = 0;
     shiftSlider.value = 0;
+    setControlsDisabled(false);
     shiftSlider.disabled = false;
     submitBtn.disabled = false;
     strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
@@ -87,8 +88,7 @@ submitBtn.addEventListener("click",()=>{
     if (attempt === currentStage.plaintext){
         statusEl.textContent = "Approved";
         showStamp("APPROVED", false);
-        submitBtn.disabled = true;
-        shiftSlider.disabled = true;
+        setControlsDisabled(true);
     } else {
         strikes += 1;
         strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
