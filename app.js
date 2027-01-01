@@ -226,4 +226,11 @@ fxToggleBtn.addEventListener("click",()=>{
     deskEl.classList.toggle("no-fx", !fxEnabled);
     if (fxEnabled) SoundFX.tick();
 });
+nextStageBtn.addEventListener("click",()=>{
+    const currentIndex = STAGES.findIndex((s)=> s.id === currentStage.id);
+    const nextStage = STAGES[currentIndex + 1];
+    if (!nextStage) return;
+    SoundFX.ink();
+    loadStage(nextStage);
+});
 loadStage(STAGES[0]);
