@@ -42,6 +42,8 @@ const SoundFX = {
         playTone({freq: 783.99, duration: 0.24, type: "sine", gainPeak: 0.08, delay: 0.16});
     }
 };
+const fxToggleBtn = document.getElementById("fxToggleBtn");
+let fxEnabled = true;
 let stampTimer = null;
 let strikes = 0;
 let ink = MAX_INK;
@@ -87,9 +89,11 @@ function showStamp(text, isRejected = false){
     stampOverlayEl.classList.add("visible");
     isRejected ? SoundFX.reject() : SoundFX.approve();
     if (isRejected){
-        deskEl.classList.remove("shake");
-        void deskEl.offsetWidth;
-        deskEl.classList.add("shake");
+        if (fxEnabled){
+            deskEl.classList.remove("shake");
+            void deskEl.offsetWidth;
+            deskEl.classList.add("shake");
+        }
         stampTimer = setTimeout(()=>{
             stampOverlayEl.classList.remove("visible");
         },550);
@@ -194,9 +198,17 @@ document.addEventListener("keydown", (e)=>{
 });
 sfxToggleBtn.addEventListener("click",()=>{
     sfxEnabled = !sfxEnabled;
-    sfxToggleBtn.textContent = sfxEnabled ? "SFX : ON" : "SFX : OFF";
+    sfxToggleBtn.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
     sfxToggleBtn.setAttribute("aria-pressed", String(sfxEnabled));
     sfxToggleBtn.classList.toggle("muted", !sfxEnabled);
     if (sfxEnabled) SoundFX.tick();
+});
+fxToggleBtn.addEventListener("click",()=>{
+    fxEnabled = !fxEnabled;
+    fxToggleBtn.textContent = fxEnabled ? "FX: ON" : "FX: OFF";
+    fxToggleBtn.setAttribute("aria-pressed", String(fxEnabled));
+    fxToggleBtn.classList.toggle("muted", !fxEnabled);
+    deskEl.classList.toggle("no-fx", !fxEnabled);
+    if (fxEnabled) SoundFX.tick();
 });
 loadStage(STAGES[0]);

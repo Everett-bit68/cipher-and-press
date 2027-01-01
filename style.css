@@ -124,3 +124,25 @@ input[type="range"]:disabled{
 .sfx-btn.muted{
     color: #8f969e; border-color: var(--border);
 }
+.toggle-btn{
+    padding: 4px 10px; font-size: 0.75rem; background: var(--bg-card); color: var(--brass); border: 1px solid var(--brass-dim);
+    border-radius: 4px;
+}
+.toggle-btn.muted{
+    color: #8f969e; border-color: var(--border);
+}
+.fx-btn{
+    letter-spacing: 0.05em;
+}
+.toggles{
+    display: flex; gap: 6px;
+}
+.desk.no-fx.shake{
+    animation: none;
+}
+.desk.no-fx .stamp-overlay{
+    transition: none;
+}
+.desk.no-fx .stamp-overlay.visible{
+    transform: translate(-50%,-50%) rotate(-12deg) scale(1);
+}
