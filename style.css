@@ -115,3 +115,12 @@ input[type="range"]:disabled{
 .hint-btn{
     background: var(--bg-card); color: var(--brass); border: 1px solid var(--brass-dim);
 }
+.title-row{
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.sfx-btn{
+    padding: 4px 10px; font-size: 0.75rem; background: var(--bg-card); color: var(--brass); border: 1px solid var(--brass-dim);
+}
+.sfx-btn.muted{
+    color: #8f969e; border-color: var(--border);
+}

@@ -24,10 +24,30 @@ const stepUpBtn = document.getElementById("stepUpBtn");
 const MAX_INK = 3;
 const inkDisplayEl = document.getElementById("inkDisplay");
 const hintBtn = document.getElementById("hintBtn");
+const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+const SoundFX = {
+    tick(){
+        playTone({freq: 520, endFreq: 260, duration: 0.035, type: "square", gainPeak: 0.03});
+    },
+    ink(){
+        playTone({freq: 680, endFreq: 920, duration: 0.07, type: "sine", gainPeak: 0.05});
+    },
+    reject(){
+        playTone({freq: 150, endFreq: 55, duration: 0.22, type: "sawtooth", gainPeak: 0.09});
+        playTone({freq: 110, endFreq: 75, duration: 0.16, type: "triangle", gainPeak: 0.08, delay: 0.05});
+    },
+    approve(){
+        playTone({freq: 523.25, duration: 0.12, type: "triangle", gainPeak: 0.07, delay: 0});
+        playTone({freq: 659.25, duration: 0.14, type: "triangle", gainPeak: 0.07, delay: 0.08});
+        playTone({freq: 783.99, duration: 0.24, type: "sine", gainPeak: 0.08, delay: 0.16});
+    }
+};
 let stampTimer = null;
 let strikes = 0;
 let ink = MAX_INK;
 let hintsUsed = 0;
+let sfxEnabled = true;
+let audioCtx = null;
 function caesar(text,shift){
     const s = ((shift % 26) + 26) % 26;
     return text.replace(/[A-Z]/g, (ch)=>
@@ -67,6 +87,7 @@ function showStamp(text, isRejected = false){
     stampOverlayEl.textContent = text;
     stampOverlayEl.classList.toggle("rejected", isRejected);
     stampOverlayEl.classList.add("visible");
+    isRejected ? SoundFX.reject() : SoundFX.approve();
     if (isRejected){
         deskEl.classList.remove("shake");
         void deskEl.offsetWidth;
@@ -80,6 +101,7 @@ function stepShift(delta){
     const current = Number(shiftSlider.value);
     const next = (current + delta + 26) % 26;
     shiftSlider.value = next;
+    SoundFX.tick();
     render();
 }
 function setControlsDisabled(disabled){
@@ -89,9 +111,43 @@ function setControlsDisabled(disabled){
     submitBtn.disabled = disabled;
     hintBtn.disabled = disabled || ink <= 0;
 }
+function getAudioCtx(){
+    if (!sfxEnabled) return null;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx){
+        audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === "suspended"){
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+function playTone({freq, endFreq = freq, duration = 0.08, type="triangle", gainPeak = 0.08, delay = 0}){
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq,now);
+    if (endFreq !== freq){
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+}
 stepDownBtn.addEventListener("click", ()=> stepShift(-1));
 stepUpBtn.addEventListener("click",()=> stepShift(1));
-shiftSlider.addEventListener("input",render);
+shiftSlider.addEventListener("input",()=>{
+    render();
+    SoundFX.tick();
+});
 submitBtn.addEventListener("click",()=>{
     const attempt = caesar(encoded, -Number(shiftSlider.value));
     if (attempt === currentStage.plaintext){
@@ -116,6 +172,7 @@ hintBtn.addEventListener("click", ()=>{
     ink -=1;
     hintsUsed +=1;
     inkDisplayEl.textContent = `Ink: ${ink}`;
+    SoundFX.tick();
     const radius = hintsUsed === 1?5: hintsUsed === 2?2:1;
     const minShift = Math.max(0, currentStage.shift - radius);
     const maxShift = Math.min(25, currentStage.shift + radius);
@@ -136,5 +193,12 @@ document.addEventListener("keydown", (e)=>{
         e.preventDefault();
         submitBtn.click();
     }
+});
+sfxToggleBtn.addEventListener("click",()=>{
+    sfxEnabled = !sfxEnabled;
+    sfxToggleBtn.textContent = sfxEnabled ? "SFX : ON" : "SFX : OFF";
+    sfxToggleBtn.setAttribute("aria-pressed", String(sfxEnabled));
+    sfxToggleBtn.classList.toggle("muted", !sfxEnabled);
+    if (sfxEnabled) SoundFX.tick();
 });
 loadStage(STAGES[0]);
