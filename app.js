@@ -5,6 +5,13 @@ const STAGES = [
         briefing: "Lets cipher. Just slide the slider until the text becomes English. So simple.",
         plaintext: "HOLD THE PRESS",
         shift: 7
+    },
+    {
+        id: 2,
+        code: "DISPATCH 02",
+        briefing: 'Longer text, double check ur decoded line before u stamp',
+        plaintext: "DAWN AT DOCK NINE",
+        shift: 16
     }
 ];
 const stageLabelEl = document.getElementById("stageLabel");
@@ -43,6 +50,7 @@ const SoundFX = {
     }
 };
 const fxToggleBtn = document.getElementById("fxToggleBtn");
+const nextStageBtn = document.getElementById("nextStageBtn");
 let fxEnabled = true;
 let stampTimer = null;
 let strikes = 0;
@@ -75,6 +83,7 @@ function loadStage(stage){
     briefingEl.textContent = stage.briefing;
     cipherTextEl.textContent = encoded;
     stampOverlayEl.classList.remove("visible", "rejected");
+    nextStageBtn.hidden = true;
     render();
 }
 function render(){
@@ -156,6 +165,12 @@ submitBtn.addEventListener("click",()=>{
         statusEl.textContent = "Approved";
         showStamp("APPROVED", false);
         setControlsDisabled(true);
+        const currentIndex = STAGES.findIndex((s)=> s.id === currentStage.id);
+        if (currentIndex >= 0 && currentIndex < STAGES.length - 1){
+            nextStageBtn.hidden = false;
+        } else {
+            statusEl.textContent = "Approved | All dispatches cleared";
+        }
     } else {
         strikes += 1;
         strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;

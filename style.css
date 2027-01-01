@@ -146,3 +146,6 @@ input[type="range"]:disabled{
 .desk.no-fx .stamp-overlay.visible{
     transform: translate(-50%,-50%) rotate(-12deg) scale(1);
 }
+.next-btn{
+    background: var(--bg-card); color: var(--jade); border: 1px solid var(--jade);
+}
