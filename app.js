@@ -67,8 +67,6 @@ function loadStage(stage){
     hintsUsed = 0;
     inkDisplayEl.textContent = `Ink: ${ink}`;
     setControlsDisabled(false);
-    shiftSlider.disabled = false;
-    submitBtn.disabled = false;
     strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
     stageLabelEl.textContent = `STAGE ${stage.id} · ${stage.code}`;
     statusEl.textContent = "";
@@ -172,7 +170,7 @@ hintBtn.addEventListener("click", ()=>{
     ink -=1;
     hintsUsed +=1;
     inkDisplayEl.textContent = `Ink: ${ink}`;
-    SoundFX.tick();
+    SoundFX.ink();
     const radius = hintsUsed === 1?5: hintsUsed === 2?2:1;
     const minShift = Math.max(0, currentStage.shift - radius);
     const maxShift = Math.min(25, currentStage.shift + radius);
