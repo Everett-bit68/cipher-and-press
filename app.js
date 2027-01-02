@@ -16,6 +16,7 @@ const STAGES = [
     {
         id: 3,
         code: "DISPATCH 03",
+        briefing: 'Final stage (for now). Watch the edges and use ur ink wisely',
         plaintext: "KEEP THE MESSAGE SECRET",
         shift: 21
     }
