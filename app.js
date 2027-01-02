@@ -83,8 +83,14 @@ let encoded = "";
 let resetTimer = null;
 let runStrikes = 0;
 let runInkUsed = 0;
+let runCompleted = false;
 function loadStage(stage){
     clearTimeout(resetTimer);
+    if (runCompleted){
+        runStrikes = 0;
+        runInkUsed = 0;
+        runCompleted = false;
+    }
     currentStage = stage;
     encoded = caesar(stage.plaintext, stage.shift);
     strikes = 0;
@@ -245,6 +251,7 @@ submitBtn.addEventListener("click",()=>{
             summaryStrikesEl.textContent = String(runStrikes);
             summaryInkEl.textContent = String(runInkUsed);
             runSummaryEl.hidden = false;
+            runCompleted = true;
         }
     } else {
         strikes += 1;
@@ -313,6 +320,7 @@ nextStageBtn.addEventListener("click",()=>{
 replayRunBtn.addEventListener("click",()=>{
     runStrikes = 0;
     runInkUsed = 0;
+    runCompleted = false;
     SoundFX.ink();
     loadStage(STAGES[0]);
 });
