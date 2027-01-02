@@ -12,6 +12,12 @@ const STAGES = [
         briefing: 'Longer text, double check ur decoded line before u stamp',
         plaintext: "DAWN AT DOCK NINE",
         shift: 16
+    },
+    {
+        id: 3,
+        code: "DISPATCH 03",
+        plaintext: "KEEP THE MESSAGE SECRET",
+        shift: 21
     }
 ];
 const stageLabelEl = document.getElementById("stageLabel");
