@@ -149,3 +149,19 @@ input[type="range"]:disabled{
 .next-btn{
     background: var(--bg-card); color: var(--jade); border: 1px solid var(--jade);
 }
+.stage-selector{
+    display: flex; gap: 6px; margin-top: 10px;
+}
+.stage-pill{
+    padding: 3px 10px; font-size: 0.75rem; background: var(--bg-card); color: var(--brass); border: 1px solid var(--brass-dim);
+    border-radius: 3px;
+}
+.stage-pill.active{
+    background: var(--brass); color: var(--bg-desk); border-color: var(--brass);
+}
+.stage-pill.cleared{
+    border-color: var(--jade); color: var(--jade);
+}
+.stage-pill.active.cleared{
+    background: var(--jade); color: var(--bg-desk); border-color: var(--jade);
+}

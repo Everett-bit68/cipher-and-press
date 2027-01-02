@@ -58,6 +58,8 @@ const SoundFX = {
 };
 const fxToggleBtn = document.getElementById("fxToggleBtn");
 const nextStageBtn = document.getElementById("nextStageBtn");
+const STORAGE_KEY = "progress_v1";
+const stageSelectorEl = document.getElementById("stageSelector");
 let fxEnabled = true;
 let stampTimer = null;
 let strikes = 0;
@@ -92,6 +94,7 @@ function loadStage(stage){
     stampOverlayEl.classList.remove("visible", "rejected");
     nextStageBtn.hidden = true;
     render();
+    renderStageSelector();
 }
 function render(){
     const shift = Number(shiftSlider.value);
@@ -160,6 +163,50 @@ function playTone({freq, endFreq = freq, duration = 0.08, type="triangle", gainP
     osc.start(now);
     osc.stop(now + duration + 0.02);
 }
+function loadProgress(){
+    try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { unlocked: [1], cleared: []};
+        const parsed = JSON.parse(raw);
+        const unlocked = Array.isArray(parsed.unlocked) && parsed.unlocked.length ? parsed.unlocked : [1];
+        const cleared = Array.isArray(parsed.cleared) ? parsed.cleared : [];
+        return {unlocked, cleared};
+    } catch{
+        return {unlocked: [1], cleared: []};
+    }
+}
+function saveProgress(){
+    try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch{
+
+    }
+}
+let progress = loadProgress();
+function renderStageSelector(){
+    if (!stageSelectorEl) return;
+    stageSelectorEl.innerHTML = "";
+    STAGES.forEach((stage, index)=>{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stage-pill";
+        btn.textContent = String(stage.id).padStart(2,"0");
+        btn.title = `${stage.code} | Shift ${stage.shift}`;
+        const isUnlocked = progress.unlocked.includes(stage.id);
+        const isCleared = progress.cleared.includes(stage.id);
+        const isActive = currentStage && currentStage.id === stage.id;
+        btn.disabled = !isUnlocked;
+        btn.setAttribute("aria-pressed", String(isActive));
+        if (isActive) btn.classList.add("active");
+        if (isCleared) btn.classList.add("cleared");
+        btn.addEventListener("click",()=>{
+            if (!progress.unlocked.includes(stage.id)) return;
+            SoundFX.tick();
+            loadStage(stage);
+        });
+        stageSelectorEl.appendChild(btn);
+    });
+}
 stepDownBtn.addEventListener("click", ()=> stepShift(-1));
 stepUpBtn.addEventListener("click",()=> stepShift(1));
 shiftSlider.addEventListener("input",()=>{
@@ -173,6 +220,12 @@ submitBtn.addEventListener("click",()=>{
         showStamp("APPROVED", false);
         setControlsDisabled(true);
         const currentIndex = STAGES.findIndex((s)=> s.id === currentStage.id);
+        const nextStage = STAGES[currentIndex + 1];
+        if (nextStage && !progress.unlocked.includes(nextStage.id)){
+            progress.unlocked.push(nextStage.id);
+        }
+        saveProgress();
+        renderStageSelector();
         if (currentIndex >= 0 && currentIndex < STAGES.length - 1){
             nextStageBtn.hidden = false;
         } else {
