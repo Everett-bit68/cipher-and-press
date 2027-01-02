@@ -44,6 +44,24 @@
             <button type="button" id="nextStageBtn" class="next-btn" hidden>Next Dispatch</button>
         </div>
         <p id="status"></p>
+        <section id="runSummary" class="run-summary" hidden aria-live="polite">
+            <h2>Pressroom Run Summary</h2>
+            <div class="summary-grid">
+                <div class="summary-stat">
+                    <span class="summary-label">Dispatches Cleared</span>
+                    <span id="summaryCleared" class="summary-value">0 / 3</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="summary-label">Total Strikes</span>
+                    <span id="summaryStrikes" class="summary-value">0</span>
+                </div>
+                <div class="summary-stat">
+                    <span class="summary-label">Total Ink Used</span>
+                    <span id="summaryInk" class="summary-value">0</span>
+                </div>
+            </div>
+            <button type="button" id="replayRunBtn" class="next-btn">Replay Run</button>
+        </section>
         <div id="stampOverlay" class="stamp-overlay" aria-hidden="true">APPROVED</div>
     </main>
     <script src="app.js"></script>

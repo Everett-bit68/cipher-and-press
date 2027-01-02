@@ -60,6 +60,11 @@ const fxToggleBtn = document.getElementById("fxToggleBtn");
 const nextStageBtn = document.getElementById("nextStageBtn");
 const STORAGE_KEY = "cipher_press_progress_v1";
 const stageSelectorEl = document.getElementById("stageSelector");
+const runSummaryEl = document.getElementById("runSummary");
+const summaryClearedEl = document.getElementById("summaryCleared");
+const summaryStrikesEl = document.getElementById("summaryStrikes");
+const summaryInkEl = document.getElementById("summaryInk");
+const replayRunBtn = document.getElementById("replayRunBtn");
 let fxEnabled = true;
 let stampTimer = null;
 let strikes = 0;
@@ -76,6 +81,8 @@ function caesar(text,shift){
 let currentStage = STAGES[0];
 let encoded = "";
 let resetTimer = null;
+let runStrikes = 0;
+let runInkUsed = 0;
 function loadStage(stage){
     clearTimeout(resetTimer);
     currentStage = stage;
@@ -93,6 +100,7 @@ function loadStage(stage){
     cipherTextEl.textContent = encoded;
     stampOverlayEl.classList.remove("visible", "rejected");
     nextStageBtn.hidden = true;
+    runSummaryEl.hidden = true;
     render();
     renderStageSelector();
 }
@@ -233,9 +241,14 @@ submitBtn.addEventListener("click",()=>{
             nextStageBtn.hidden = false;
         } else {
             statusEl.textContent = "Approved | All dispatches cleared";
+            summaryClearedEl.textContent = `${progress.cleared.length} / ${STAGES.length}`;
+            summaryStrikesEl.textContent = String(runStrikes);
+            summaryInkEl.textContent = String(runInkUsed);
+            runSummaryEl.hidden = false;
         }
     } else {
         strikes += 1;
+        runStrikes += 1;
         strikesDisplayEl.textContent = `Strikes: ${strikes} / ${MAX_STRIKES}`;
         showStamp("REJECTED", true);
         if (strikes >= MAX_STRIKES){
@@ -251,6 +264,7 @@ hintBtn.addEventListener("click", ()=>{
     if (submitBtn.disabled || ink <=0) return;
     ink -=1;
     hintsUsed +=1;
+    runInkUsed += 1;
     inkDisplayEl.textContent = `Ink: ${ink}`;
     SoundFX.ink();
     const radius = hintsUsed === 1?5: hintsUsed === 2?2:1;
@@ -295,5 +309,11 @@ nextStageBtn.addEventListener("click",()=>{
     if (!nextStage) return;
     SoundFX.ink();
     loadStage(nextStage);
+});
+replayRunBtn.addEventListener("click",()=>{
+    runStrikes = 0;
+    runInkUsed = 0;
+    SoundFX.ink();
+    loadStage(STAGES[0]);
 });
 loadStage(STAGES[0]);
