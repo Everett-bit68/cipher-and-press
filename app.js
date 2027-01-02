@@ -58,7 +58,7 @@ const SoundFX = {
 };
 const fxToggleBtn = document.getElementById("fxToggleBtn");
 const nextStageBtn = document.getElementById("nextStageBtn");
-const STORAGE_KEY = "progress_v1";
+const STORAGE_KEY = "cipher_press_progress_v1";
 const stageSelectorEl = document.getElementById("stageSelector");
 let fxEnabled = true;
 let stampTimer = null;
@@ -219,6 +219,9 @@ submitBtn.addEventListener("click",()=>{
         statusEl.textContent = "Approved";
         showStamp("APPROVED", false);
         setControlsDisabled(true);
+        if (!progress.cleared.includes(currentStage.id)){
+            progress.cleared.push(currentStage.id);
+        }
         const currentIndex = STAGES.findIndex((s)=> s.id === currentStage.id);
         const nextStage = STAGES[currentIndex + 1];
         if (nextStage && !progress.unlocked.includes(nextStage.id)){
